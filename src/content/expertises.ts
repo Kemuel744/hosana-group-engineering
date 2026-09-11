@@ -4,6 +4,14 @@ import type { Expertise } from "./types";
  * 14 domaines d'expertise — source : plaquette « NOS DOMAINES D'EXPERTISE ».
  * Textes FR issus des supports commerciaux ; traductions EN à faire relire
  * par un traducteur technique avant mise en ligne.
+ *
+ * Images : 4 domaines utilisent de vraies photos HOSANA (fournies par le
+ * client). Les 10 autres utilisent des photos d'illustration sous licence
+ * Pexels (gratuites, usage commercial autorisé, sans attribution requise —
+ * voir docs/CREDITS-PHOTOS.md pour la liste et les sources). Elles ne
+ * représentent pas des chantiers ou du personnel HOSANA réels et doivent
+ * être remplacées par de vraies photos HOSANA dès qu'elles seront
+ * disponibles.
  */
 export const expertises: Expertise[] = [
   {
@@ -104,6 +112,7 @@ export const expertises: Expertise[] = [
     icon: "Anchor",
     order: 4,
     featured: true,
+    image: "/media/expertises/services-offshore.jpg",
     title: { fr: "Services offshore", en: "Offshore services" },
     summary: {
       fr: "Maintenance d'infrastructures maritimes, inspection sous-marine et assistance technique aux opérations pétrolières.",
@@ -128,6 +137,7 @@ export const expertises: Expertise[] = [
     icon: "Building2",
     order: 5,
     featured: true,
+    image: "/media/expertises/batiment-travaux-publics.jpg",
     title: { fr: "Bâtiment & travaux publics", en: "Building & civil works" },
     summary: {
       fr: "Construction, rénovation, voirie, assainissement et gestion de chantier.",
@@ -154,6 +164,7 @@ export const expertises: Expertise[] = [
     icon: "Cpu",
     order: 6,
     featured: true,
+    image: "/media/expertises/ntic-cybersecurite.jpg",
     title: { fr: "NTIC & cybersécurité", en: "IT & cybersecurity" },
     summary: {
       fr: "Développement d'applications, installation de réseaux sécurisés, audit et protection des systèmes d'information.",
@@ -178,6 +189,7 @@ export const expertises: Expertise[] = [
     icon: "SunMedium",
     order: 7,
     featured: true,
+    image: "/media/expertises/energie-solaire.jpg",
     title: { fr: "Énergie solaire", en: "Solar energy" },
     summary: {
       fr: "Études de dimensionnement, installation de panneaux photovoltaïques et maintenance des installations.",
@@ -199,6 +211,7 @@ export const expertises: Expertise[] = [
     icon: "Wrench",
     order: 8,
     featured: true,
+    image: "/media/expertises/maintenance-mecanique-industrielle.jpg",
     title: {
       fr: "Maintenance mécanique & industrielle",
       en: "Mechanical & industrial maintenance",
@@ -227,6 +240,7 @@ export const expertises: Expertise[] = [
     icon: "Truck",
     order: 9,
     featured: true,
+    image: "/media/expertises/transport-logistique-maritime.jpg",
     title: {
       fr: "Transport & logistique maritime",
       en: "Maritime transport & logistics",
@@ -255,6 +269,7 @@ export const expertises: Expertise[] = [
     icon: "Flame",
     order: 10,
     featured: false,
+    image: "/media/expertises/chaudronnerie-soudure-metallique.jpg",
     title: {
       fr: "Chaudronnerie, soudure & construction métallique",
       en: "Boilermaking, welding & steelwork",
@@ -283,6 +298,7 @@ export const expertises: Expertise[] = [
     icon: "Users",
     order: 11,
     featured: true,
+    image: "/media/expertises/mise-a-disposition-personnel.jpg",
     title: {
       fr: "Mise à disposition de personnel & d'expertise",
       en: "Technical staff & expertise supply",
@@ -309,6 +325,7 @@ export const expertises: Expertise[] = [
     icon: "Sailboat",
     order: 12,
     featured: false,
+    image: "/media/expertises/barges-plateformes-flottants.jpg",
     title: {
       fr: "Barges, plateformes & moyens flottants",
       en: "Barges, platforms & floating means",
@@ -336,6 +353,7 @@ export const expertises: Expertise[] = [
     icon: "Radar",
     order: 13,
     featured: false,
+    image: "/media/expertises/bathymetrie-hydrographie.jpg",
     title: { fr: "Bathymétrie & hydrographie", en: "Bathymetry & hydrography" },
     summary: {
       fr: "Levés bathymétriques, cartographie des fonds, calcul des volumes de sédiments et production de rapports techniques.",
