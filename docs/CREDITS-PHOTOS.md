@@ -16,17 +16,22 @@ personnel, du matériel ou des chantiers HOSANA** — à remplacer par de vraies
 photos HOSANA dès qu'elles seront disponibles (cf. `README.md` à la racine du
 projet et `src/content/expertises.ts`).
 
+8 d'entre elles ont été choisies (2026-09-11, deuxième passe) pour montrer
+des professionnels noirs/africains, cohérent avec une entreprise congolaise —
+les premiers choix montraient par erreur des travailleurs d'autres régions du
+monde (Asie du Sud-Est, Amérique latine, Europe).
+
 | Fichier | Domaine | Source Pexels |
 | --- | --- | --- |
-| `services-offshore.jpg` | Services offshore | pexels.com/photo/industrial-workers-on-offshore-oil-platform-37510660/ |
-| `batiment-travaux-publics.jpg` | Bâtiment & travaux publics | pexels.com/photo/men-working-on-construction-site-4956918/ |
-| `ntic-cybersecurite.jpg` | NTIC & cybersécurité | pexels.com/photo/it-technician-working-in-data-center-server-room-37605911/ |
-| `energie-solaire.jpg` | Énergie solaire | pexels.com/photo/solar-technician-installing-solar-panel-8853507/ |
-| `maintenance-mecanique-industrielle.jpg` | Maintenance mécanique & industrielle | pexels.com/photo/technician-working-on-industrial-machinery-31580848/ |
-| `transport-logistique-maritime.jpg` | Transport & logistique maritime | pexels.com/photo/shipping-containers-at-port-dock-workers-prepare-for-loading-28438301/ |
-| `chaudronnerie-soudure-metallique.jpg` | Chaudronnerie, soudure & construction métallique | pexels.com/photo/a-person-welding-at-a-workshop-5846247/ |
-| `mise-a-disposition-personnel.jpg` | Mise à disposition de personnel & d'expertise | pexels.com/photo/people-in-hard-hats-looking-at-a-blueprint-on-a-laptop-8482865/ |
-| `barges-plateformes-flottants.jpg` | Barges, plateformes & moyens flottants | pexels.com/photo/barge-and-tugboat-in-hamburg-port-35808484/ |
-| `bathymetrie-hydrographie.jpg` | Bathymétrie & hydrographie | pexels.com/photo/aerial-view-of-a-research-vessel-on-a-body-of-water-16059614/ |
+| `services-offshore.jpg` | Services offshore | pexels.com/photo/28247164/ (deux marins sur un pont de navire, Nigeria) |
+| `batiment-travaux-publics.jpg` | Bâtiment & travaux publics | pexels.com/photo/worker-at-construction-site-19982408/ (Kitgum Matidi, Ouganda) |
+| `ntic-cybersecurite.jpg` | NTIC & cybersécurité | pexels.com/photo/professional-crop-black-technician-working-with-hardware-442154/ |
+| `energie-solaire.jpg` | Énergie solaire | pexels.com/photo/442160/ (ingénieur terrain, travaux électriques — aucune photo Pexels de technicien noir sur panneaux solaires trouvée malgré recherche approfondie ; à remplacer en priorité par une vraie photo HOSANA) |
+| `maintenance-mecanique-industrielle.jpg` | Maintenance mécanique & industrielle | pexels.com/photo/close-up-of-hands-of-working-mechanics-12555014/ (Nigeria) |
+| `transport-logistique-maritime.jpg` | Transport & logistique maritime | pexels.com/photo/7024831/ (docker, Singapour) |
+| `chaudronnerie-soudure-metallique.jpg` | Chaudronnerie, soudure & construction métallique | pexels.com/photo/anonymous-black-male-welder-working-with-torch-on-street-4571371/ |
+| `mise-a-disposition-personnel.jpg` | Mise à disposition de personnel & d'expertise | pexels.com/photo/female-engineer-in-reflective-vest-8487402/ |
+| `barges-plateformes-flottants.jpg` | Barges, plateformes & moyens flottants | pexels.com/photo/barge-and-tugboat-in-hamburg-port-35808484/ (aucune personne reconnaissable à l'image — non remplacée) |
+| `bathymetrie-hydrographie.jpg` | Bathymétrie & hydrographie | pexels.com/photo/aerial-view-of-a-research-vessel-on-a-body-of-water-16059614/ (aucune personne à l'image — non remplacée) |
 
 Téléchargées le 2026-09-11.
