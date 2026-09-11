@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CtaBanner } from "@/components/blocks/CtaBanner";
 import { PageHeader } from "@/components/blocks/PageHeader";
 import { ExpertiseCard } from "@/components/cards/ExpertiseCard";
+import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { expertises } from "@/content/expertises";
 
@@ -34,8 +35,10 @@ export default async function ExpertisesPage({
           {expertises
             .slice()
             .sort((a, b) => a.order - b.order)
-            .map((e) => (
-              <ExpertiseCard key={e.slug} expertise={e} />
+            .map((e, i) => (
+              <Reveal key={e.slug} delay={(i % 3) * 80}>
+                <ExpertiseCard expertise={e} />
+              </Reveal>
             ))}
         </div>
       </Section>

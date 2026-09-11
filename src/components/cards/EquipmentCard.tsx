@@ -27,7 +27,7 @@ export async function EquipmentCard({
         src={item.image}
         alt={t(item.name, locale)}
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-        className="aspect-[16/10]"
+        className="aspect-[16/10] transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
       >
         {!item.image ? (
           <div className="absolute inset-0 flex items-center justify-center text-white/30">
@@ -44,7 +44,7 @@ export async function EquipmentCard({
             {t(item.tagline, locale)}
           </p>
         </div>
-        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white transition-colors group-hover:bg-navy-800">
+        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white transition-[background-color,transform] duration-300 ease-[var(--ease-out-soft)] group-hover:translate-x-0.5 group-hover:bg-navy-800">
           <Icon name="ArrowRight" className="h-4 w-4" />
         </span>
       </div>
@@ -65,8 +65,11 @@ export async function EquipmentCard({
 
   if (href) {
     return (
-      <Link href={href} className="block h-full">
-        {shell(inner, "transition-shadow hover:shadow-lg")}
+      <Link
+        href={href}
+        className="block h-full transition-transform duration-300 ease-[var(--ease-out-soft)] active:scale-[0.98]"
+      >
+        {shell(inner, "transition-shadow duration-300 hover:shadow-lg")}
       </Link>
     );
   }

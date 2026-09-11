@@ -19,7 +19,7 @@ export async function RealisationCard({
     <Link
       href="/realisations"
       className={cn(
-        "group flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-background shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-lg",
+        "group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] bg-background shadow-sm ring-1 ring-black/5 transition-[box-shadow,transform] duration-300 ease-[var(--ease-out-soft)] hover:shadow-lg active:scale-[0.98]",
         className,
       )}
     >
@@ -29,7 +29,7 @@ export async function RealisationCard({
         src={item.image}
         alt={t(item.title, locale)}
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        className="aspect-[16/10]"
+        className="aspect-[16/10] transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
       >
         {!item.image ? (
           <div className="absolute inset-0 flex items-center justify-center text-white/30">

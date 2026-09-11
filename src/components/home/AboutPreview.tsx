@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { MediaSlot } from "@/components/ui/MediaSlot";
+import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { valeurs } from "@/content/valeurs";
 import { t as tr } from "@/content/types";
@@ -28,7 +29,7 @@ export async function AboutPreview() {
     <Section>
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
         {/* Colonne texte */}
-        <div className="lg:col-span-4">
+        <Reveal className="lg:col-span-4">
           <p className="eyebrow">{home("aboutEyebrow")}</p>
           <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-ink-400">
             {site.name}
@@ -46,10 +47,10 @@ export async function AboutPreview() {
             {home("aboutCta")}
             <Icon name="ArrowRight" className="h-4 w-4" />
           </Link>
-        </div>
+        </Reveal>
 
         {/* Colonne image */}
-        <div className="lg:col-span-4">
+        <Reveal delay={120} className="lg:col-span-4">
           <MediaSlot
             bare
             src="/media/about-team.png"
@@ -61,14 +62,14 @@ export async function AboutPreview() {
             sizes="(max-width: 1024px) 100vw, 33vw"
             className="h-72 rounded-[var(--radius-card)] lg:h-full"
           />
-        </div>
+        </Reveal>
 
         {/* Colonne piliers */}
-        <div className="space-y-4 lg:col-span-4">
+        <Reveal delay={220} className="space-y-4 lg:col-span-4">
           {pillars.map((p) => (
             <div
               key={p.title}
-              className="flex gap-4 rounded-[var(--radius-card)] border border-border bg-surface p-5"
+              className="flex gap-4 rounded-[var(--radius-card)] border border-border bg-surface p-5 transition-colors duration-300 hover:border-brand-200"
             >
               <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-navy-800 text-brand-300">
                 <Icon name={p.icon} className="h-5 w-5" />
@@ -89,7 +90,7 @@ export async function AboutPreview() {
               {site.signature[locale === "en" ? "en" : "fr"]}
             </p>
           </div>
-        </div>
+        </Reveal>
       </div>
     </Section>
   );

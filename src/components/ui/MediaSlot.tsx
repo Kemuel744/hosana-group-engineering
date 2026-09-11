@@ -1,5 +1,7 @@
+"use client";
+
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 import { Icon } from "./Icon";
 import { cn } from "@/lib/cn";
@@ -10,7 +12,8 @@ import { cn } from "@/lib/cn";
  * Tant qu'aucune photo réelle n'est fournie, affiche un aplat dégradé bleu
  * + trame + icône (aux dimensions exactes du template). Dès qu'une image est
  * disponible : passer `src` (fichier dans /public/media/…) — le rendu bascule
- * automatiquement sur <Image> optimisé.
+ * automatiquement sur <Image> optimisé, avec un fondu à la fin du chargement
+ * (évite l'apparition brute des photos, sensible sur réseau lent).
  */
 export function MediaSlot({
   icon = "Ship",
@@ -32,7 +35,7 @@ export function MediaSlot({
   fill?: boolean;
   /** Masque l'icône/le libellé intégrés (le parent fournit son propre contenu). */
   bare?: boolean;
-  /** Charge l'image en priorité (hero / LCP). */
+  /** Charge l'image en priorité (hero / LCP) — pas de fondu, pour ne pas retarder l'affichage. */
   priority?: boolean;
   sizes?: string;
   className?: string;
@@ -40,6 +43,8 @@ export function MediaSlot({
   overlay?: boolean;
   children?: ReactNode;
 }) {
+  const [loaded, setLoaded] = useState(!src || priority);
+
   return (
     <div
       className={cn("media-slot", className)}
@@ -52,7 +57,11 @@ export function MediaSlot({
           alt={alt ?? label ?? ""}
           fill={fill}
           priority={priority}
-          className="object-cover"
+          onLoad={() => setLoaded(true)}
+          className={cn(
+            "object-cover transition-opacity duration-700 ease-out motion-reduce:transition-none",
+            loaded ? "opacity-100" : "opacity-0",
+          )}
           sizes={sizes}
         />
       ) : bare ? null : (

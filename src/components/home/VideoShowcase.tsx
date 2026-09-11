@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -26,18 +27,20 @@ export async function VideoShowcase() {
         title={t("videoTitle")}
         subtitle={t("videoText")}
       />
-      <div className="mt-9 overflow-hidden rounded-[var(--radius-card)] bg-navy-950 shadow-sm ring-1 ring-black/5">
-        <video
-          className="aspect-video w-full"
-          controls
-          preload="none"
-          playsInline
-          poster={clip.poster}
-        >
-          <source src={clip.src} type="video/mp4" />
-          {t("videoUnsupported")}
-        </video>
-      </div>
+      <Reveal className="mt-9">
+        <div className="overflow-hidden rounded-[var(--radius-card)] bg-navy-950 shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-lg">
+          <video
+            className="aspect-video w-full"
+            controls
+            preload="none"
+            playsInline
+            poster={clip.poster}
+          >
+            <source src={clip.src} type="video/mp4" />
+            {t("videoUnsupported")}
+          </video>
+        </div>
+      </Reveal>
     </Section>
   );
 }

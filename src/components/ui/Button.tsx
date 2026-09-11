@@ -7,7 +7,7 @@ type Variant = "primary" | "accent" | "outline" | "onDark";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-[var(--radius-btn)] font-display font-semibold leading-none transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-60";
+  "group/btn inline-flex items-center justify-center gap-2 rounded-[var(--radius-btn)] font-display font-semibold leading-none transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-[var(--ease-out-soft)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-60 disabled:active:scale-100 motion-reduce:active:scale-100 [&_svg]:transition-transform [&_svg]:duration-200 [&_svg]:ease-[var(--ease-out-soft)] hover:[&_svg]:translate-x-0.5";
 
 const variants: Record<Variant, string> = {
   // Bouton principal du template : bleu marine plein

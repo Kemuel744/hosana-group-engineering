@@ -2,6 +2,7 @@ import { getLocale } from "next-intl/server";
 
 import { Icon } from "@/components/ui/Icon";
 import { MediaSlot } from "@/components/ui/MediaSlot";
+import { Reveal } from "@/components/ui/Reveal";
 import { operationalStaff as staff } from "@/content/personnel";
 import { t as tr } from "@/content/types";
 
@@ -35,37 +36,38 @@ export async function OperationalStaff() {
 
       {/* Effectifs par poste + total */}
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {staff.roles.map((role) => (
-          <div
-            key={role.label.fr}
-            className="flex items-center gap-4 rounded-[var(--radius-card)] border border-border bg-surface p-5"
-          >
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-navy-800 text-brand-300">
-              <Icon name={role.icon} className="h-5 w-5" />
+        {staff.roles.map((role, i) => (
+          <Reveal key={role.label.fr} delay={(i % 4) * 70}>
+            <div className="flex items-center gap-4 rounded-[var(--radius-card)] border border-border bg-surface p-5 transition-colors duration-300 hover:border-brand-200">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-navy-800 text-brand-300">
+                <Icon name={role.icon} className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="font-display text-2xl font-bold leading-none text-navy-900">
+                  {role.count}
+                </p>
+                <p className="mt-1 text-[0.85rem] leading-snug text-ink-500">
+                  {tr(role.label, locale)}
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        ))}
+        <Reveal delay={(staff.roles.length % 4) * 70}>
+          <div className="flex items-center gap-4 rounded-[var(--radius-card)] bg-brand-700 p-5 text-white">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-white/10 text-brand-100">
+              <Icon name="Users" className="h-5 w-5" />
             </span>
             <div>
-              <p className="font-display text-2xl font-bold leading-none text-navy-900">
-                {role.count}
+              <p className="font-display text-2xl font-bold leading-none">
+                {staff.total.count}
               </p>
-              <p className="mt-1 text-[0.85rem] leading-snug text-ink-500">
-                {tr(role.label, locale)}
+              <p className="mt-1 text-[0.85rem] leading-snug text-brand-100">
+                {tr(staff.total.label, locale)}
               </p>
             </div>
           </div>
-        ))}
-        <div className="flex items-center gap-4 rounded-[var(--radius-card)] bg-brand-700 p-5 text-white">
-          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-white/10 text-brand-100">
-            <Icon name="Users" className="h-5 w-5" />
-          </span>
-          <div>
-            <p className="font-display text-2xl font-bold leading-none">
-              {staff.total.count}
-            </p>
-            <p className="mt-1 text-[0.85rem] leading-snug text-brand-100">
-              {tr(staff.total.label, locale)}
-            </p>
-          </div>
-        </div>
+        </Reveal>
       </div>
 
       {/* Organisation & méthodologie */}

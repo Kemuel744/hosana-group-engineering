@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CtaBanner } from "@/components/blocks/CtaBanner";
 import { PageHeader } from "@/components/blocks/PageHeader";
 import { EquipmentCard } from "@/components/cards/EquipmentCard";
+import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { equipements } from "@/content/equipements";
 
@@ -31,9 +32,11 @@ export default async function EquipmentPage({
       <PageHeader kicker={t("eyebrow")} title={t("title")} intro={t("intro")} />
       <Section tone="muted">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {equipements.map((item) => (
+          {equipements.map((item, i) => (
             <div key={item.slug} id={item.slug} className="scroll-mt-32">
-              <EquipmentCard item={item} />
+              <Reveal delay={(i % 3) * 80}>
+                <EquipmentCard item={item} />
+              </Reveal>
             </div>
           ))}
         </div>

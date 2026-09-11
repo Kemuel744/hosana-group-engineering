@@ -9,21 +9,37 @@ import { equipements } from "@/content/equipements";
 import { allExpertises } from "@/content/expertises";
 import { realisations } from "@/content/realisations";
 import { t as tr } from "@/content/types";
+import { cn } from "@/lib/cn";
 
 type Entry = { href: string; title: string; kind: string; text: string };
+
+const EXIT_MS = 180;
 
 export function SearchOverlay({ onClose }: { onClose: () => void }) {
   const t = useTranslations("nav");
   const locale = useLocale();
   const [q, setQ] = useState("");
+  const [visible, setVisible] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Entrée : on bascule l'état au frame suivant pour déclencher la transition CSS.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setVisible(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  const handleClose = () => {
+    setVisible(false);
+    window.setTimeout(onClose, EXIT_MS);
+  };
 
   useEffect(() => {
     inputRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && handleClose();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const index = useMemo<Entry[]>(() => {
     const exp = allExpertises.map((e) => ({
@@ -55,14 +71,22 @@ export function SearchOverlay({ onClose }: { onClose: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-start justify-center bg-navy-950/70 px-4 pt-24 backdrop-blur-sm"
+      className={cn(
+        "fixed inset-0 z-[70] flex items-start justify-center bg-navy-950/70 px-4 pt-24 backdrop-blur-sm transition-opacity ease-[var(--ease-out-soft)]",
+        visible ? "opacity-100 duration-200" : "opacity-0 duration-150",
+      )}
+      style={{ transitionDuration: `${EXIT_MS}ms` }}
       role="dialog"
       aria-modal="true"
       aria-label={t("search")}
-      onClick={onClose}
+      onClick={handleClose}
     >
       <div
-        className="w-full max-w-xl rounded-[var(--radius-card)] bg-background p-4 shadow-2xl"
+        className={cn(
+          "w-full max-w-xl origin-top rounded-[var(--radius-card)] bg-background p-4 shadow-2xl transition-[opacity,transform] ease-[var(--ease-out-soft)]",
+          visible ? "translate-y-0 scale-100 opacity-100" : "-translate-y-2 scale-[0.97] opacity-0",
+        )}
+        style={{ transitionDuration: `${EXIT_MS}ms` }}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-border pb-3">
@@ -76,9 +100,9 @@ export function SearchOverlay({ onClose }: { onClose: () => void }) {
           />
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             aria-label={t("close")}
-            className="text-ink-400 hover:text-navy-900"
+            className="text-ink-400 transition-colors hover:text-navy-900"
           >
             <Icon name="X" className="h-5 w-5" />
           </button>
@@ -91,8 +115,8 @@ export function SearchOverlay({ onClose }: { onClose: () => void }) {
                 <li key={r.href + r.title}>
                   <Link
                     href={r.href}
-                    onClick={onClose}
-                    className="flex items-center justify-between gap-3 rounded-md px-3 py-2.5 text-sm hover:bg-surface"
+                    onClick={handleClose}
+                    className="flex items-center justify-between gap-3 rounded-md px-3 py-2.5 text-sm transition-colors hover:bg-surface"
                   >
                     <span className="text-navy-900">{r.title}</span>
                     <span className="shrink-0 text-xs uppercase tracking-wide text-ink-400">

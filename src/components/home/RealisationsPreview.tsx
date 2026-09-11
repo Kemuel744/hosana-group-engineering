@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
 import { RealisationCard } from "@/components/cards/RealisationCard";
+import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { realisations } from "@/content/realisations";
@@ -17,8 +18,10 @@ export async function RealisationsPreview() {
         link={{ href: "/realisations", label: common("allProjects") }}
       />
       <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {realisations.map((item) => (
-          <RealisationCard key={item.slug} item={item} />
+        {realisations.map((item, i) => (
+          <Reveal key={item.slug} delay={(i % 3) * 90}>
+            <RealisationCard item={item} />
+          </Reveal>
         ))}
       </div>
     </Section>

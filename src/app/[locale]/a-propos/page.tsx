@@ -6,6 +6,7 @@ import { OperationalStaff } from "@/components/blocks/OperationalStaff";
 import { PageHeader } from "@/components/blocks/PageHeader";
 import { Icon } from "@/components/ui/Icon";
 import { MediaSlot } from "@/components/ui/MediaSlot";
+import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { t as tr } from "@/content/types";
@@ -71,25 +72,23 @@ export default async function AboutPage({
 
       <Section tone="muted">
         <div className="grid gap-6 lg:grid-cols-2">
-          <div
-            id="vision"
-            className="scroll-mt-32 rounded-[var(--radius-card)] border border-border bg-background p-8"
-          >
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-md bg-navy-800 text-brand-300">
-              <Icon name="Binoculars" className="h-6 w-6" />
-            </span>
-            <h2 className="mt-5 text-xl uppercase text-navy-900">{t("visionTitle")}</h2>
-            <p className="mt-3 leading-relaxed text-ink-500">{t("vision")}</p>
+          <div id="vision" className="scroll-mt-32">
+            <Reveal className="rounded-[var(--radius-card)] border border-border bg-background p-8 transition-shadow duration-300 hover:shadow-md">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-md bg-navy-800 text-brand-300">
+                <Icon name="Binoculars" className="h-6 w-6" />
+              </span>
+              <h2 className="mt-5 text-xl uppercase text-navy-900">{t("visionTitle")}</h2>
+              <p className="mt-3 leading-relaxed text-ink-500">{t("vision")}</p>
+            </Reveal>
           </div>
-          <div
-            id="mission"
-            className="scroll-mt-32 rounded-[var(--radius-card)] border border-border bg-background p-8"
-          >
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-md bg-navy-800 text-brand-300">
-              <Icon name="Target" className="h-6 w-6" />
-            </span>
-            <h2 className="mt-5 text-xl uppercase text-navy-900">{t("missionTitle")}</h2>
-            <p className="mt-3 leading-relaxed text-ink-500">{t("mission")}</p>
+          <div id="mission" className="scroll-mt-32">
+            <Reveal delay={100} className="rounded-[var(--radius-card)] border border-border bg-background p-8 transition-shadow duration-300 hover:shadow-md">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-md bg-navy-800 text-brand-300">
+                <Icon name="Target" className="h-6 w-6" />
+              </span>
+              <h2 className="mt-5 text-xl uppercase text-navy-900">{t("missionTitle")}</h2>
+              <p className="mt-3 leading-relaxed text-ink-500">{t("mission")}</p>
+            </Reveal>
           </div>
         </div>
       </Section>
@@ -98,14 +97,13 @@ export default async function AboutPage({
         <SectionHeading title={t("teamTitle")} subtitle={t("teamText")} />
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_20rem] lg:items-stretch">
           <div className="grid gap-4 sm:grid-cols-2">
-            {atouts.map((a) => (
-              <div
-                key={a.fr}
-                className="flex items-start gap-3 rounded-[var(--radius-card)] border border-border bg-background p-5 text-sm text-ink-600"
-              >
-                <Icon name="Check" className="mt-0.5 h-5 w-5 shrink-0 text-brand-500" />
-                {tr(a, locale)}
-              </div>
+            {atouts.map((a, i) => (
+              <Reveal key={a.fr} delay={(i % 4) * 70}>
+                <div className="flex items-start gap-3 rounded-[var(--radius-card)] border border-border bg-background p-5 text-sm text-ink-600 transition-colors duration-300 hover:border-brand-200">
+                  <Icon name="Check" className="mt-0.5 h-5 w-5 shrink-0 text-brand-500" />
+                  {tr(a, locale)}
+                </div>
+              </Reveal>
             ))}
           </div>
           <MediaSlot
@@ -127,8 +125,8 @@ export default async function AboutPage({
       <Section id="valeurs" tone="brand">
         <SectionHeading onDark align="center" title={t("strengthsTitle")} />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-          {valeurs.map((v) => (
-            <div key={v.icon} className="text-center">
+          {valeurs.map((v, i) => (
+            <Reveal key={v.icon} delay={(i % 5) * 70} className="text-center">
               <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-brand-200">
                 <Icon name={v.icon} className="h-6 w-6" />
               </span>
@@ -138,7 +136,7 @@ export default async function AboutPage({
               <p className="mt-2 text-xs leading-relaxed text-ink-300">
                 {tr(v.description, locale)}
               </p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </Section>
