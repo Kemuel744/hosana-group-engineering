@@ -103,9 +103,11 @@ Repris des affiches, **non confirmé** :
 ## Reste à faire (phase développement)
 
 - Back-office / CMS (contenus, médias, rôles) — cf. proposition §11.
-- Traitement serveur des formulaires **contact** et **devis** : validation
-  (Zod), anti-spam (Cloudflare Turnstile), upload sécurisé des pièces jointes,
-  accusé de réception e-mail, référence automatique, tableau de suivi.
+- Formulaires **contact** et **devis** : le traitement serveur est en place
+  (`src/app/actions/forms.ts` : Zod, honeypot, limite de débit, Turnstile
+  optionnel, référence automatique, e-mail interne + accusé via Resend, pièces
+  jointes jointes à l'e-mail). **Reste** : compte Resend + variables d'env
+  (`.env.example`), enregistrement en base (Supabase) et tableau de suivi.
 - Études de cas / réalisations, documentation téléchargeable, actualités.
 - Google Business Profile, analytics + suivi des conversions.
 - Politique de confidentialité, mentions légales, conformité loi congolaise

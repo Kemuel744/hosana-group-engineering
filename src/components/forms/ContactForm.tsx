@@ -1,48 +1,95 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 
+import { submitContact } from "@/app/actions/forms";
 import { buttonClasses } from "@/components/ui/Button";
 import { Field, FieldRow, Input, Textarea } from "./Field";
+import { FormFeedback } from "./FormFeedback";
+import { Turnstile } from "./Turnstile";
+import { useServerForm } from "./useServerForm";
 
 export function ContactForm() {
   const t = useTranslations("contact");
-  const common = useTranslations("common");
-  const [sent, setSent] = useState(false);
+  const f = useTranslations("forms");
+  const locale = useLocale();
+  const { state, pending, action, values, errors } = useServerForm(submitContact);
+
+  const err = (k: string) => (errors[k] ? f(`field.${errors[k]}`) : undefined);
+  const bad = (k: string) => (errors[k] ? true : undefined);
 
   return (
-    <form
-      className="space-y-4"
-      onSubmit={(e) => {
-        e.preventDefault();
-        setSent(true);
-      }}
-    >
+    <form action={action} className="space-y-4" noValidate={false}>
+      <input type="hidden" name="locale" value={locale} />
+
       <FieldRow>
-        <Field id="c-name" label={t("name")} required>
-          <Input id="c-name" name="name" autoComplete="organization" required />
+        <Field id="c-name" label={t("name")} required error={err("name")}>
+          <Input
+            id="c-name"
+            name="name"
+            autoComplete="organization"
+            required
+            maxLength={120}
+            defaultValue={values.name}
+            aria-invalid={bad("name")}
+          />
         </Field>
-        <Field id="c-manager" label={t("manager")}>
-          <Input id="c-manager" name="manager" autoComplete="name" />
+        <Field id="c-manager" label={t("manager")} error={err("manager")}>
+          <Input
+            id="c-manager"
+            name="manager"
+            autoComplete="name"
+            maxLength={120}
+            defaultValue={values.manager}
+          />
         </Field>
       </FieldRow>
       <FieldRow>
-        <Field id="c-email" label={t("email")} required>
-          <Input id="c-email" type="email" name="email" autoComplete="email" required />
+        <Field id="c-email" label={t("email")} required error={err("email")}>
+          <Input
+            id="c-email"
+            type="email"
+            name="email"
+            autoComplete="email"
+            required
+            maxLength={200}
+            defaultValue={values.email}
+            aria-invalid={bad("email")}
+          />
         </Field>
-        <Field id="c-phone" label={t("phone")}>
-          <Input id="c-phone" type="tel" name="phone" autoComplete="tel" />
+        <Field id="c-phone" label={t("phone")} error={err("phone")}>
+          <Input
+            id="c-phone"
+            type="tel"
+            name="phone"
+            autoComplete="tel"
+            maxLength={30}
+            defaultValue={values.phone}
+            aria-invalid={bad("phone")}
+          />
         </Field>
       </FieldRow>
       <Field id="c-location" label={t("location")}>
-        <Input id="c-location" name="location" />
+        <Input
+          id="c-location"
+          name="location"
+          maxLength={120}
+          defaultValue={values.location}
+        />
       </Field>
-      <Field id="c-message" label={t("message")} required>
-        <Textarea id="c-message" name="message" required />
+      <Field id="c-message" label={t("message")} required error={err("message")}>
+        <Textarea
+          id="c-message"
+          name="message"
+          required
+          minLength={10}
+          maxLength={4000}
+          defaultValue={values.message}
+          aria-invalid={bad("message")}
+        />
       </Field>
 
-      {/* Anti-spam : honeypot (à compléter par un captcha type Turnstile côté serveur) */}
+      {/* Anti-spam : honeypot (les humains ne voient pas ce champ) */}
       <input
         type="text"
         name="company_website"
@@ -51,21 +98,17 @@ export function ContactForm() {
         className="hidden"
         aria-hidden
       />
+      <Turnstile />
 
-      <button type="submit" className={buttonClasses("primary", "lg")}>
-        {t("send")}
+      <button
+        type="submit"
+        disabled={pending}
+        className={buttonClasses("primary", "lg")}
+      >
+        {pending ? f("sending") : t("send")}
       </button>
 
-      <p className="text-xs text-ink-400">{common("demoNote")}</p>
-
-      {sent ? (
-        <p
-          role="status"
-          className="rounded-sm border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800"
-        >
-          {common("formReceived")}
-        </p>
-      ) : null}
+      <FormFeedback state={state} />
     </form>
   );
 }

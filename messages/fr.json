@@ -41,9 +41,7 @@
     "whatsapp": "WhatsApp",
     "address": "Adresse",
     "langLabel": "Langue",
-    "toBeValidated": "Contenu à valider avec le client",
-    "demoNote": "Démonstration : l'envoi du formulaire sera connecté au back-office (accusé de réception, anti-spam, suivi des demandes) pendant la phase de développement.",
-    "formReceived": "Merci. Vos informations ont été saisies (démonstration — aucun envoi réel pour le moment)."
+    "toBeValidated": "Contenu à valider avec le client"
   },
   "home": {
     "heroKicker": "Ingénierie · Innovation · Durabilité",
@@ -153,8 +151,7 @@
     "startDate": "Date souhaitée de démarrage",
     "attachments": "Pièces jointes (plans, cahier des charges, photos…)",
     "consent": "J'accepte que ces informations soient utilisées pour traiter ma demande.",
-    "submit": "Envoyer une demande de devis",
-    "backendNote": "Traitement du formulaire (envoi, accusé de réception, anti-spam, suivi) à connecter au back-office lors de la phase de développement."
+    "submit": "Envoyer une demande de devis"
   },
   "legal": {
     "legalTitle": "Mentions légales",
@@ -172,5 +169,27 @@
     "sitemap": "Plan du site",
     "rights": "Tous droits réservés.",
     "disclaimer": "Site en cours de construction — contenus, chiffres et références en attente de validation par le client."
+  },
+  "forms": {
+    "sending": "Envoi en cours…",
+    "successTitle": "Merci, votre demande a bien été envoyée.",
+    "successText": "Référence : {reference}. Un accusé de réception vous est adressé par e-mail ; pensez à vérifier vos courriers indésirables.",
+    "filesHint": "Jusqu'à {count} fichiers, {size} Mo maximum chacun (PDF, images, Word, Excel, DWG).",
+    "error": {
+      "invalid": "Certains champs sont à corriger. Merci de vérifier le formulaire.",
+      "rateLimited": "Trop de demandes en peu de temps. Merci de réessayer dans quelques minutes.",
+      "captcha": "La vérification anti-robot a échoué. Merci de réessayer.",
+      "unavailable": "L'envoi a échoué. Merci de réessayer ou de nous contacter par téléphone ou WhatsApp."
+    },
+    "field": {
+      "required": "Ce champ est obligatoire.",
+      "tooLong": "Texte trop long.",
+      "tooShort": "Texte trop court : merci de donner plus de détails.",
+      "email": "Adresse e-mail invalide.",
+      "phone": "Numéro de téléphone invalide.",
+      "date": "Date invalide.",
+      "consent": "Votre consentement est nécessaire pour traiter la demande.",
+      "files": "Fichiers refusés : 3 maximum, 4 Mo chacun, formats PDF, images, Word, Excel ou DWG."
+    }
   }
 }

@@ -41,9 +41,7 @@
     "whatsapp": "WhatsApp",
     "address": "Address",
     "langLabel": "Language",
-    "toBeValidated": "Content to be validated with the client",
-    "demoNote": "Demo: form submission will be connected to the back-office (acknowledgement, anti-spam, request tracking) during the development phase.",
-    "formReceived": "Thank you. Your details have been captured (demo — nothing is actually sent yet)."
+    "toBeValidated": "Content to be validated with the client"
   },
   "home": {
     "heroKicker": "Engineering · Innovation · Sustainability",
@@ -153,8 +151,7 @@
     "startDate": "Preferred start date",
     "attachments": "Attachments (drawings, specifications, photos…)",
     "consent": "I agree that this information may be used to process my request.",
-    "submit": "Send a quote request",
-    "backendNote": "Form processing (submission, acknowledgement, anti-spam, tracking) to be connected to the back-office during the development phase."
+    "submit": "Send a quote request"
   },
   "legal": {
     "legalTitle": "Legal notice",
@@ -172,5 +169,27 @@
     "sitemap": "Site map",
     "rights": "All rights reserved.",
     "disclaimer": "Site under construction — content, figures and references pending client validation."
+  },
+  "forms": {
+    "sending": "Sending…",
+    "successTitle": "Thank you, your request has been sent.",
+    "successText": "Reference: {reference}. An acknowledgement is being emailed to you; please check your spam folder too.",
+    "filesHint": "Up to {count} files, {size} MB max each (PDF, images, Word, Excel, DWG).",
+    "error": {
+      "invalid": "Some fields need correcting. Please review the form.",
+      "rateLimited": "Too many requests in a short time. Please try again in a few minutes.",
+      "captcha": "The anti-bot check failed. Please try again.",
+      "unavailable": "Sending failed. Please try again or contact us by phone or WhatsApp."
+    },
+    "field": {
+      "required": "This field is required.",
+      "tooLong": "Text is too long.",
+      "tooShort": "Text is too short: please give more detail.",
+      "email": "Invalid email address.",
+      "phone": "Invalid phone number.",
+      "date": "Invalid date.",
+      "consent": "Your consent is required to process the request.",
+      "files": "Files rejected: 3 max, 4 MB each, PDF, images, Word, Excel or DWG."
+    }
   }
 }

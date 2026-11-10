@@ -6,6 +6,10 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
+  experimental: {
+    // Formulaire de devis : 3 pièces jointes x 4 Mo + champs texte.
+    serverActions: { bodySizeLimit: "14mb" },
+  },
   images: {
     // Formats modernes servis en priorité (contexte réseau contraint).
     formats: ["image/avif", "image/webp"],

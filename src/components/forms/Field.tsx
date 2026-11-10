@@ -49,11 +49,14 @@ export function Field({
   id,
   label,
   required,
+  error,
   children,
 }: {
   id: string;
   label: ReactNode;
   required?: boolean;
+  /** Message d'erreur déjà traduit. */
+  error?: string;
   children: ReactNode;
 }) {
   return (
@@ -62,6 +65,11 @@ export function Field({
         {label}
       </Label>
       {children}
+      {error ? (
+        <p id={`${id}-error`} role="alert" className="mt-1 text-xs text-red-700">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }

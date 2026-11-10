@@ -21,8 +21,8 @@
 
 ### 1.2 Backend / base de données / auth / stockage — **inexistants aujourd'hui**
 
-- Pas de base de données, pas d'authentification, pas de Server Actions, pas de Route Handlers (`app/**/route.ts`), pas d'API.
-- Formulaires `/contact` et `/devis` : **interface seule**, message « démonstration » à l'envoi, rien n'est transmis ni stocké.
+- Pas de base de données, pas d'authentification, pas de Route Handlers (`app/**/route.ts`), pas d'API.
+- Formulaires `/contact` et `/devis` : **Server Actions** (`src/app/actions/forms.ts`) — validation Zod, honeypot, limite de débit en mémoire, Turnstile optionnel, e-mail via Resend (variables `RESEND_API_KEY`, `CONTACT_INBOX`, `MAIL_FROM`). Rien n'est stocké en base. **Sans clés Resend, l'envoi échoue en production** (par conception). Les Server Actions exigent un serveur Node : **incompatibles avec l'export statique** (scénario C1) ; `serverActions.bodySizeLimit` est réglé à 14 Mo pour les pièces jointes.
 - Décidé pour la suite : **Supabase** (Postgres + Auth + Storage + API) — service **externe**, hors serveur d'hébergement.
 
 ### 1.3 API externes
