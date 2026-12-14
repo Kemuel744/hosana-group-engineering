@@ -114,7 +114,7 @@ export default async function AboutPage({
           </div>
           <MediaSlot
             bare
-            src="/media/about/equipe.png"
+            src="/media/about/equipe.webp"
             alt={
               loc === "en"
                 ? "HOSANA Group Engineering field team"
