@@ -40,20 +40,31 @@ const csp = [
   ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
+const isVercel = Boolean(process.env.VERCEL);
+
 const nextConfig: NextConfig = {
-  // Sortie autonome : .next/standalone/server.js (cf. docs/DEPLOIEMENT.md).
-  output: "standalone",
-  // Le traçage de fichiers de Next copie `sharp` mais omet les bibliothèques
-  // natives (@img/…, dont libvips ~19 Mo). Sans elles, l'optimiseur d'images
-  // échoue silencieusement et renvoie les fichiers d'origine non redimensionnés.
-  outputFileTracingIncludes: {
-    "/*": ["./node_modules/sharp/**/*", "./node_modules/@img/**/*"],
-  },
+  // Sur Vercel, la plateforme produit elle-même son bundle : `standalone` n'est
+  // ni utile ni souhaité (et le traçage des binaires sharp alourdirait la
+  // fonction serverless). En auto-hébergement (VPS), on garde la sortie
+  // autonome : .next/standalone/server.js (cf. docs/DEPLOIEMENT.md).
+  ...(isVercel
+    ? {}
+    : {
+        output: "standalone" as const,
+        // Le traçage de fichiers de Next copie `sharp` mais omet les
+        // bibliothèques natives (@img/…, dont libvips ~19 Mo). Sans elles,
+        // l'optimiseur d'images échoue silencieusement et renvoie les fichiers
+        // d'origine non redimensionnés.
+        outputFileTracingIncludes: {
+          "/*": ["./node_modules/sharp/**/*", "./node_modules/@img/**/*"],
+        },
+      }),
   poweredByHeader: false,
   devIndicators: false,
   experimental: {
-    // Formulaire de devis : 3 pièces jointes x 4 Mo + champs texte.
-    serverActions: { bodySizeLimit: "14mb" },
+    // Formulaire de devis : 3 pièces jointes x 1 Mo + champs texte.
+    // Doit rester sous la limite Vercel de 4,5 Mo par requête.
+    serverActions: { bodySizeLimit: "4mb" },
   },
   images: {
     // Formats modernes servis en priorité (contexte réseau contraint).

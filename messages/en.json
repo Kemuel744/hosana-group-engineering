@@ -192,7 +192,7 @@
       "phone": "Invalid phone number.",
       "date": "Invalid date.",
       "consent": "Your consent is required to process the request.",
-      "files": "Files rejected: 3 max, 4 MB each, PDF, images, Word, Excel or DWG."
+      "files": "Files rejected: 3 max, 1 MB each (3 MB total), PDF, images, Word, Excel or DWG."
     }
   }
 }

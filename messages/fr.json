@@ -192,7 +192,7 @@
       "phone": "Numéro de téléphone invalide.",
       "date": "Date invalide.",
       "consent": "Votre consentement est nécessaire pour traiter la demande.",
-      "files": "Fichiers refusés : 3 maximum, 4 Mo chacun, formats PDF, images, Word, Excel ou DWG."
+      "files": "Fichiers refusés : 3 maximum, 1 Mo chacun (3 Mo au total), formats PDF, images, Word, Excel ou DWG."
     }
   }
 }

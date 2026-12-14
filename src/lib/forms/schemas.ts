@@ -6,7 +6,16 @@ import { z } from "zod";
  */
 
 export const MAX_FILES = 3;
-export const MAX_FILE_BYTES = 4 * 1024 * 1024; // 4 Mo / fichier
+/**
+ * 1 Mo par fichier.
+ *
+ * Contrainte de plateforme : Vercel limite le corps d'une requête (Server
+ * Action) à 4,5 Mo. Avec 3 fichiers, 1 Mo chacun laisse la marge nécessaire
+ * (multipart + champs texte). Pour autoriser des fichiers plus lourds, il faut
+ * un envoi direct vers Supabase Storage (URL signée), cf. docs/DEPLOIEMENT.md.
+ */
+export const MAX_FILE_BYTES = 1 * 1024 * 1024; // 1 Mo / fichier
+export const MAX_TOTAL_BYTES = MAX_FILES * MAX_FILE_BYTES; // 3 Mo au total
 export const ALLOWED_EXTENSIONS = [
   "pdf",
   "jpg",

@@ -26,11 +26,11 @@ export const site = {
     fallback: "hosanaengineering.com",
   },
 
-  // Renseigner NEXT_PUBLIC_SITE_URL sur le serveur (rebuild nécessaire) ;
-  // le repli correspond au domaine prévu.
+  // Renseigner NEXT_PUBLIC_SITE_URL sur Vercel (rebuild nécessaire) ;
+  // le repli correspond à l'adresse actuellement en ligne.
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") ||
-    "https://hosanagroupengineering.com",
+    "https://hosana-group-engineering.vercel.app",
 
   taglines: {
     fr: "L'expertise au service de la mer, de l'industrie et du développement durable",

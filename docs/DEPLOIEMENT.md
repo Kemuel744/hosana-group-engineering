@@ -51,11 +51,12 @@
 
 ### 1.6 Build & déploiement actuels
 
+- **Hébergement actuel : Vercel**, relié au dépôt GitHub — chaque push sur `master` déploie automatiquement (cf. § 5.0). `output: "standalone"` y est désactivé automatiquement.
 - Build : `npm ci && npm run build` (Next 16 → **Turbopack** par défaut). Sortie `.next/` (ignorée par Git).
   Builder avec `NODE_ENV=production` : un `NODE_ENV=development` ambiant fait échouer le prérendu.
-- Lancement : `npm run build` puis `npm start` (= `node .next/standalone/server.js`, port 3000). Le script `postbuild` copie automatiquement `public/` et `.next/static/` dans `.next/standalone/`.
+- Lancement **en auto-hébergement** : `npm run build` puis `npm start` (= `node .next/standalone/server.js`, port 3000). Le script `postbuild` copie automatiquement `public/` et `.next/static/` dans `.next/standalone/` (il ne fait rien sur Vercel).
 - **Runtime requis : Node.js ≥ 20.9** (exigence Next 16).
-- `output: "standalone"` est activé : `next start` n'est plus supporté (avertissement explicite). Utiliser `npm start` ou `node .next/standalone/server.js`.
+- `output: "standalone"` est activé hors Vercel : `next start` n'est alors plus supporté (avertissement explicite). Utiliser `npm start` ou `node .next/standalone/server.js`.
 - En-têtes de sécurité émis par Next : CSP, HSTS (production uniquement), `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`.
 - Dépendances : `npm audit` = **0 vulnérabilité** (vérifié le 14/12/2026, Next 16.5.1 / sharp 0.35.6). Relancer `npm audit --omit=dev` avant chaque déploiement.
 - Médias : `public/media` ≈ **4,6 Mo** d'images (compressées le 14/12/2026, WebP/mozjpeg) + vidéo `navire-deplace-1.mp4` 9 Mo — **sera remplacée par un embed YouTube**. Les originaux sont dans `_sources/` (non versionné, non déployé).
@@ -142,7 +143,44 @@ Ne recourir à **C1 (export statique)** que si aucune option Node n'est disponib
 
 ---
 
-## 5. Procédure de déploiement — Scénario A / B (application Node)
+## 5. Déploiement — Vercel (hébergement actuel) puis auto-hébergement (Node)
+
+### 5.0 Vercel (utilisé aujourd'hui)
+
+Le dépôt `github.com/Kemuel744/hosana-group-engineering` est relié à Vercel :
+**chaque push sur `master` déclenche un déploiement automatique** (URL actuelle :
+`https://hosana-group-engineering.vercel.app`).
+
+- **Build** : `npm run build` (Next 16.5.1). `output: "standalone"` est
+  automatiquement désactivé quand la variable `VERCEL` est présente ; le script
+  `postbuild` ne fait alors rien. Rien à modifier.
+- **Optimisation d'images** : assurée par Vercel (AVIF/WebP). Le traçage de
+  `sharp` n'est pas activé sur Vercel (inutile, la plateforme fournit son
+  runtime).
+- **Variables à définir dans Vercel → Settings → Environment Variables**
+  (environnement *Production*, puis redéployer) :
+  - `NEXT_PUBLIC_SITE_URL` = URL réellement servie (actuellement
+    `https://hosana-group-engineering.vercel.app`, ou le domaine définitif) ;
+  - `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (écriture des
+    demandes + rate-limit partagé) ;
+  - `RESEND_API_KEY`, `CONTACT_INBOX`, `MAIL_FROM` (e-mails des formulaires) ;
+  - `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` (anti-robot) ;
+  - `TRUSTED_PROXY_HOPS=1` (défaut).
+- **Base Supabase** : appliquer les migrations `20260901000000_leads.sql` puis
+  `20260902000000_rate_limits.sql` (SQL Editor ou `supabase db push`).
+- **Pièces jointes** : Vercel limite le corps d'une requête à **4,5 Mo**. Les
+  pièces jointes du devis sont donc plafonnées à **3 fichiers × 1 Mo** (3 Mo au
+  total, `src/lib/forms/schemas.ts`). Pour accepter des fichiers plus lourds, il
+  faut passer à un envoi direct navigateur → Supabase Storage (URL signée) : la
+  Server Action ne reçoit alors que les chemins des fichiers.
+- **Domaine personnalisé** : Vercel → Domains → ajouter le domaine, puis
+  renseigner `NEXT_PUBLIC_SITE_URL` et redéployer (le canonical, le sitemap et
+  les balises Open Graph utilisent cette URL).
+- **Vérifications après déploiement** : `/`, `/contact`, `/devis`,
+  `/mentions-legales`, `/confidentialite`, `/en/...` en 200 ; une URL inconnue
+  en 404 localisée ; en-têtes CSP et HSTS présents ; image OG servie.
+
+### 5bis. Auto-hébergement Node (VPS) — si l'on quitte Vercel
 
 Chaîne cible : **Code → Build → Hébergement → Domaine .cg → DNS → SSL → Tests → Production**
 

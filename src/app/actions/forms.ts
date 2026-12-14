@@ -7,6 +7,7 @@ import {
   ALLOWED_EXTENSIONS,
   MAX_FILE_BYTES,
   MAX_FILES,
+  MAX_TOTAL_BYTES,
   contactSchema,
   localeSchema,
   quoteSchema,
@@ -83,6 +84,9 @@ async function readAttachments(
     .getAll("attachments")
     .filter((f): f is File => f instanceof File && f.size > 0);
   if (raw.length > MAX_FILES) return { error: true };
+  if (raw.reduce((sum, f) => sum + f.size, 0) > MAX_TOTAL_BYTES) {
+    return { error: true };
+  }
 
   const files: MailAttachment[] = [];
   for (const f of raw) {
