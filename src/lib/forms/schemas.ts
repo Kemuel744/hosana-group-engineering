@@ -43,6 +43,7 @@ export const contactSchema = z.object({
     .refine((v) => v === "" || phone.safeParse(v).success, "phone"),
   location: optional(120),
   message: required(4000).min(10, "tooShort"),
+  consent: z.literal("on", "consent"),
 });
 
 export const quoteSchema = z.object({

@@ -7,6 +7,7 @@ import { ExpertiseCard } from "@/components/cards/ExpertiseCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { expertises } from "@/content/expertises";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -15,7 +16,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "expertises" });
-  return { title: t("title"), description: t("intro") };
+  return pageMetadata({
+    locale,
+    path: "/expertises",
+    title: t("title"),
+    description: t("intro"),
+  });
 }
 
 export default async function ExpertisesPage({

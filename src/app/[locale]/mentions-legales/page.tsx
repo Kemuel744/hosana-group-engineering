@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { LegalArticle } from "@/components/blocks/LegalArticle";
 import { PageHeader } from "@/components/blocks/PageHeader";
-import { Section } from "@/components/ui/Section";
+import { legalNotice } from "@/content/legal";
+import { pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -11,7 +14,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "legal" });
-  return { title: t("legalTitle") };
+  return pageMetadata({
+    locale,
+    path: "/mentions-legales",
+    title: t("legalTitle"),
+    description:
+      locale === "en"
+        ? "Publisher, hosting, intellectual property and applicable law for the HOSANA GROUP ENGINEERING website."
+        : "Éditeur, hébergement, propriété intellectuelle et droit applicable du site HOSANA GROUP ENGINEERING.",
+  });
 }
 
 export default async function LegalPage({
@@ -22,15 +33,17 @@ export default async function LegalPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("legal");
+  const doc = legalNotice(locale === "en" ? "en" : "fr");
 
   return (
     <>
       <PageHeader title={t("legalTitle")} />
-      <Section>
-        <p className="max-w-2xl border-l-2 border-brand-500 pl-4 text-ink-500">
-          {t("placeholder")}
-        </p>
-      </Section>
+      <LegalArticle
+        doc={doc}
+        draftNotice={t("draftNotice")}
+        updated={t("updated", { date: doc.updated })}
+        questions={t("questions", { email: site.contact.email })}
+      />
     </>
   );
 }

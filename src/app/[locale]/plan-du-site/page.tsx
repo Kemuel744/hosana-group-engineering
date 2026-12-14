@@ -8,6 +8,7 @@ import { equipements } from "@/content/equipements";
 import { t as tr } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 import { mainNav } from "@/components/layout/nav";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -16,7 +17,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "legal" });
-  return { title: t("sitemapTitle") };
+  return pageMetadata({
+    locale,
+    path: "/plan-du-site",
+    title: t("sitemapTitle"),
+  });
 }
 
 export default async function SiteMapPage({

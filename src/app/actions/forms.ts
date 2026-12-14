@@ -1,8 +1,8 @@
 "use server";
 
 import { randomBytes } from "node:crypto";
-import { headers } from "next/headers";
 
+import { markLeadEmail, saveLead, type NewLead } from "@/lib/db/leads";
 import {
   ALLOWED_EXTENSIONS,
   MAX_FILE_BYTES,
@@ -22,6 +22,7 @@ import {
 } from "@/lib/forms/mail";
 import { rateLimit } from "@/lib/forms/rate-limit";
 import { verifyTurnstile } from "@/lib/forms/turnstile";
+import { clientIp } from "@/lib/http/client-ip";
 import { site } from "@/lib/site";
 
 type Locale = "fr" | "en";
@@ -33,15 +34,6 @@ function makeReference(prefix: "C" | "D"): string {
   const d = new Date();
   const ymd = `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, "0")}${String(d.getUTCDate()).padStart(2, "0")}`;
   return `HGE-${prefix}-${ymd}-${randomBytes(2).toString("hex").toUpperCase()}`;
-}
-
-async function clientIp(): Promise<string | null> {
-  const h = await headers();
-  return (
-    h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    h.get("x-real-ip") ||
-    null
-  );
 }
 
 function str(fd: FormData, key: string): string {
@@ -73,7 +65,7 @@ async function guard(
     return { ok: false, silent: true, state: { status: "error" } };
   }
   const ip = await clientIp();
-  if (!rateLimit(`${scope}:${ip ?? "unknown"}`, MAX_PER_WINDOW, WINDOW_MS)) {
+  if (!(await rateLimit(`${scope}:${ip ?? "unknown"}`, MAX_PER_WINDOW, WINDOW_MS))) {
     return { ok: false, state: { status: "error", code: "rateLimited" } };
   }
   const token = str(fd, "cf-turnstile-response") || null;
@@ -150,10 +142,22 @@ async function deliver(opts: {
   replyTo: string;
   name: string;
   attachments?: MailAttachment[];
+  /** Champs persistés en base (hors référence, type et locale calculés ici). */
+  lead: Omit<NewLead, "reference" | "kind" | "locale" | "attachments">;
 }): Promise<FormState> {
   const reference = makeReference(opts.kind);
+
+  // 1. La base d'abord : une demande ne doit jamais être perdue.
+  const stored = await saveLead({
+    ...opts.lead,
+    reference,
+    kind: opts.kind === "D" ? "quote" : "contact",
+    locale: opts.locale,
+    attachments: opts.attachments,
+  });
   const { text, html } = rows([["Référence", reference], ...opts.entries]);
 
+  // 2. Notification interne.
   try {
     await sendMail({
       to: inboxAddress() || "dev@localhost",
@@ -165,8 +169,15 @@ async function deliver(opts: {
     });
   } catch (err) {
     console.error("[forms] échec d'envoi", err);
+    if (stored.saved) {
+      // La demande est conservée et visible dans l'admin : la réponse au
+      // visiteur reste positive, mais l'incident doit être surveillé.
+      await markLeadEmail(reference, false, err instanceof Error ? err.message : String(err));
+      return { status: "success", reference };
+    }
     return { status: "error", code: "unavailable" };
   }
+  await markLeadEmail(reference, true);
 
   // Accusé de réception : un échec ici ne doit pas faire échouer la demande.
   try {
@@ -202,6 +213,7 @@ export async function submitContact(
     phone: str(fd, "phone"),
     location: str(fd, "location"),
     message: str(fd, "message"),
+    consent: str(fd, "consent"),
   });
   if (!parsed.success) {
     return { status: "error", code: "invalid", fields: fieldErrors(parsed.error.issues) };
@@ -223,6 +235,15 @@ export async function submitContact(
     ],
     replyTo: d.email,
     name: d.manager || d.name,
+    lead: {
+      name: d.name,
+      contactName: d.manager,
+      email: d.email,
+      phone: d.phone,
+      city: d.location,
+      message: d.message,
+      consent: true,
+    },
   });
 }
 
@@ -284,5 +305,20 @@ export async function submitQuote(
     replyTo: d.email,
     name: d.manager,
     attachments: att.files,
+    lead: {
+      name: d.company,
+      contactName: d.manager,
+      email: d.email,
+      phone: d.phone,
+      company: d.company,
+      country: d.country,
+      city: d.city,
+      projectType: d.projectType,
+      volume: d.volume,
+      depth: d.depth,
+      startDate: d.startDate,
+      message: d.description,
+      consent: true,
+    },
   });
 }

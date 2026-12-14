@@ -11,6 +11,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { t as tr } from "@/content/types";
 import { atouts, valeurs } from "@/content/valeurs";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export async function generateMetadata({
@@ -20,7 +21,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "about" });
-  return { title: t("title"), description: t("intro") };
+  return pageMetadata({
+    locale,
+    path: "/a-propos",
+    title: t("title"),
+    description: t("intro"),
+  });
 }
 
 export default async function AboutPage({

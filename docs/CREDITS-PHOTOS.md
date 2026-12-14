@@ -3,7 +3,7 @@
 Les 4 photos ci-dessous sont des **photos réelles HOSANA GROUP ENGINEERING**
 (fournies par le client) :
 
-- `ingenierie-maritime-construction-navale.png`
+- `ingenierie-maritime-construction-navale.webp`
 - `dragage-maritime-fluvial.jpg`
 - `travaux-sous-marins-plongee.jpg`
 - `travaux-maritimes-portuaires.jpg`
@@ -35,3 +35,13 @@ monde (Asie du Sud-Est, Amérique latine, Europe).
 | `bathymetrie-hydrographie.jpg` | Bathymétrie & hydrographie | pexels.com/photo/aerial-view-of-a-research-vessel-on-a-body-of-water-16059614/ (aucune personne à l'image — non remplacée) |
 
 Téléchargées le 2026-09-11.
+
+## Compression
+
+Toutes les photos ont été optimisées le 2026-12-14 (script `sharp`) :
+PNG photographiques convertis en **WebP qualité 82** (gain ≈ 90 %), JPEG
+réencodés en **mozjpeg qualité 82** avec métadonnées supprimées et largeur
+limitée à 1 600 px. Total `public/media` : **15,4 Mo → 4,6 Mo** (images seules).
+Les originaux sont conservés dans `_sources/media/` (hors `public/`, ignoré par
+Git) et peuvent être régénérés sans perte.
+

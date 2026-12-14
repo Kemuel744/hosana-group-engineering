@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/blocks/PageHeader";
 import { SectorCard } from "@/components/cards/SectorCard";
 import { Section } from "@/components/ui/Section";
 import { secteurs } from "@/content/secteurs";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -14,7 +15,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "sectors" });
-  return { title: t("title"), description: t("intro") };
+  return pageMetadata({
+    locale,
+    path: "/secteurs",
+    title: t("title"),
+    description: t("intro"),
+  });
 }
 
 export default async function SectorsPage({

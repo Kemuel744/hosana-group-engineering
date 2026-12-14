@@ -24,7 +24,7 @@ export async function OperationalStaff() {
 
       <MediaSlot
         bare
-        src="/media/about/equipe-exploitation.png"
+        src="/media/about/equipe-exploitation.webp"
         alt={
           locale === "en"
             ? "HOSANA operational crew on site"

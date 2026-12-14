@@ -7,6 +7,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { realisations } from "@/content/realisations";
 
 export async function RealisationsPreview() {
+  // Aucune référence validée : la section est masquée plutôt que d'afficher
+  // des exemples non confirmés.
+  if (realisations.length === 0) return null;
+
   const t = await getTranslations("home");
   const common = await getTranslations("common");
 

@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { submitContact } from "@/app/actions/forms";
 import { buttonClasses } from "@/components/ui/Button";
+import { Link } from "@/i18n/navigation";
 import { Field, FieldRow, Input, Textarea } from "./Field";
 import { FormFeedback } from "./FormFeedback";
 import { Turnstile } from "./Turnstile";
@@ -88,6 +89,37 @@ export function ContactForm() {
           aria-invalid={bad("message")}
         />
       </Field>
+
+      <div>
+        <label className="flex items-start gap-2.5 text-sm text-ink-600">
+          <input
+            type="checkbox"
+            name="consent"
+            required
+            className="mt-1"
+            aria-invalid={bad("consent")}
+          />
+          <span>
+            {t.rich("consent", {
+              privacyLink: (chunks) => (
+                <Link
+                  href="/confidentialite"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-brand-500 underline-offset-2 hover:text-navy-900"
+                >
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </span>
+        </label>
+        {err("consent") ? (
+          <p role="alert" className="mt-1 text-xs text-red-700">
+            {err("consent")}
+          </p>
+        ) : null}
+      </div>
 
       {/* Anti-spam : honeypot (les humains ne voient pas ce champ) */}
       <input

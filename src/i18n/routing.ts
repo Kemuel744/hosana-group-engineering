@@ -8,9 +8,9 @@ import { defineRouting } from "next-intl/routing";
  *
  * Note : les slugs localisés par langue (ex. `/en/expertise` au lieu de
  * `/en/expertises`) via l'option `pathnames` de next-intl sont désactivés pour
- * l'instant — combinés à `localePrefix: "as-needed"`, ils cassent le routage en
- * mode `next dev` avec Next 16.3 / next-intl 4.14. À réactiver après correctif
- * amont, ou via des `rewrites` dans `next.config.ts`.
+ * l'instant — combinés à `localePrefix: "as-needed"`, ils cassaient le routage
+ * en mode `next dev` avec Next 16.3 / next-intl 4.x. À réactiver après correctif
+ * amont (vérifier avec Next 16.5), ou via des `rewrites` dans `next.config.ts`.
  */
 export const routing = defineRouting({
   locales: ["fr", "en"],
@@ -33,4 +33,7 @@ export type AppPathname =
   | "/documentation"
   | "/actualites"
   | "/contact"
-  | "/devis";
+  | "/devis"
+  | "/confidentialite"
+  | "/mentions-legales"
+  | "/plan-du-site";

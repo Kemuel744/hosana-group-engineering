@@ -12,6 +12,7 @@ import { expertises, getExpertise } from "@/content/expertises";
 import { t as tr } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
@@ -27,10 +28,12 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const expertise = getExpertise(slug);
   if (!expertise) return {};
-  return {
+  return pageMetadata({
+    locale,
+    path: `/expertises/${slug}`,
     title: tr(expertise.title, locale),
     description: tr(expertise.summary, locale),
-  };
+  });
 }
 
 export default async function ExpertiseDetailPage({

@@ -28,6 +28,12 @@ const expertiseLinks: { fr: string; en: string; slug: string }[] = [
   { fr: "Maintenance industrielle", en: "Industrial maintenance", slug: "maintenance-mecanique-industrielle" },
 ];
 
+const socialLinks = [
+  { key: "linkedin", href: site.social.linkedin, label: "LinkedIn", icon: "Linkedin" },
+  { key: "facebook", href: site.social.facebook, label: "Facebook", icon: "Facebook" },
+  { key: "youtube", href: site.social.youtube, label: "YouTube", icon: "Youtube" },
+].filter((item) => item.href.length > 0);
+
 export async function Footer() {
   const locale = await getLocale();
   const isEn = locale === "en";
@@ -103,17 +109,22 @@ export async function Footer() {
               </a>
             </li>
           </ul>
-          <div className="mt-4 flex items-center gap-3">
-            <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-ink-300 hover:text-white">
-              <Icon name="Linkedin" className="h-4 w-4" />
-            </a>
-            <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="text-ink-300 hover:text-white">
-              <Icon name="Facebook" className="h-4 w-4" />
-            </a>
-            <a href={site.social.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="text-ink-300 hover:text-white">
-              <Icon name="Youtube" className="h-4 w-4" />
-            </a>
-          </div>
+          {socialLinks.length > 0 ? (
+            <div className="mt-4 flex items-center gap-3">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.key}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="text-ink-300 hover:text-white"
+                >
+                  <Icon name={social.icon} className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
+          ) : null}
         </div>
 
         <div className="lg:col-span-2">

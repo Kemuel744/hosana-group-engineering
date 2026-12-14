@@ -7,6 +7,7 @@ import { EquipmentCard } from "@/components/cards/EquipmentCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { equipements } from "@/content/equipements";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -15,7 +16,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "equipment" });
-  return { title: t("title"), description: t("intro") };
+  return pageMetadata({
+    locale,
+    path: "/equipements",
+    title: t("title"),
+    description: t("intro"),
+  });
 }
 
 export default async function EquipmentPage({

@@ -104,7 +104,7 @@
     "title": "Nos réalisations",
     "eyebrow": "Preuves concrètes de capacité",
     "intro": "Des projets concrets qui témoignent de notre savoir-faire. Les études de cas — contexte, mission, travaux réalisés, équipements mobilisés et résultats — seront publiées après validation des contenus et des droits d'image par le client.",
-    "empty": "Fiches détaillées des réalisations à venir."
+    "empty": "Les études de cas et les références clients seront publiées après validation. En attendant, nos références détaillées et nos moyens peuvent être présentés sur demande."
   },
   "documentation": {
     "title": "Documentation",
@@ -127,6 +127,7 @@
     "email": "E-mail",
     "location": "Pays / Ville",
     "message": "Votre message",
+    "consent": "J'accepte que mes informations soient utilisées pour traiter ma demande, conformément à la {privacyLink}politique de confidentialité{/privacyLink}.",
     "send": "Envoyer",
     "mapTitle": "Nous situer"
   },
@@ -157,7 +158,9 @@
     "legalTitle": "Mentions légales",
     "privacyTitle": "Politique de confidentialité",
     "sitemapTitle": "Plan du site",
-    "placeholder": "Contenu à rédiger avec le client lors de la phase de cadrage (obligatoire avant mise en ligne — cf. cahier des charges §13/§19)."
+    "updated": "Dernière mise à jour : {date}",
+    "draftNotice": "Version de travail : les éléments signalés [À COMPLÉTER] doivent être renseignés puis validés par le client avant la mise en ligne.",
+    "questions": "Pour toute question relative à ce document, écrivez à {email}."
   },
   "footer": {
     "tagline": "L'expertise au service de vos ambitions.",

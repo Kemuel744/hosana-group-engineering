@@ -5,11 +5,14 @@
  * client). Les plaquettes portent « HOSANNA ».
  *
  * Source des autres informations : plaquettes commerciales (sept. 2026).
- * ⚠️ À faire valider par le client avant mise en ligne :
- *   - numéros de téléphone (plusieurs variantes sur les supports existants).
- *   - adresse e-mail professionnelle (contact@… au lieu du Gmail actuel).
+ * ⚠️ À faire valider par le client avant mise en ligne (cf.
+ * docs/VALIDATION-CLIENT.md) :
+ *   - numéros de téléphone (plusieurs variantes sur les supports existants) ;
+ *   - adresse e-mail professionnelle (contact@… au lieu du Gmail actuel) ;
  *   - effectif « 30 personnes » et autres chiffres à confirmer.
  */
+
+import { expertises } from "@/content/expertises";
 
 export const site = {
   name: "HOSANA GROUP ENGINEERING",
@@ -23,7 +26,11 @@ export const site = {
     fallback: "hosanaengineering.com",
   },
 
-  url: "https://hosanagroupengineering.com",
+  // Renseigner NEXT_PUBLIC_SITE_URL sur le serveur (rebuild nécessaire) ;
+  // le repli correspond au domaine prévu.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") ||
+    "https://hosanagroupengineering.com",
 
   taglines: {
     fr: "L'expertise au service de la mer, de l'industrie et du développement durable",
@@ -51,17 +58,32 @@ export const site = {
   },
 
   social: {
-    facebook: "https://www.facebook.com/",
-    linkedin: "https://www.linkedin.com/",
-    youtube: "https://www.youtube.com/",
+    // Renseigner les URL réelles des pages HOSANA (pas les accueils des
+    // plateformes). Tant qu'elles sont vides, les icônes sont masquées.
+    facebook: "",
+    linkedin: "",
+    youtube: "",
   },
 
-  // Bandeau de confiance du hero — valeurs du template validé.
+  // Bandeau de confiance du hero. Seules les données vérifiables sont
+  // affichées : le nombre de domaines vient du contenu publié, les deux
+  // autres valeurs sont des engagements qualitatifs du template.
   stats: [
-    { value: "16+", labelFr: "Domaines d'expertise", labelEn: "Fields of expertise" },
-    { value: "24/7", labelFr: "Capacité d'intervention", labelEn: "Response capacity" },
-    { value: "100%", labelFr: "Engagement qualité", labelEn: "Quality commitment" },
-    { value: "+50", labelFr: "Projets réalisés", labelEn: "Projects delivered" },
+    {
+      value: `${expertises.length}`,
+      labelFr: "Domaines d'expertise",
+      labelEn: "Fields of expertise",
+    },
+    {
+      value: "24/7",
+      labelFr: "Capacité d'intervention",
+      labelEn: "Response capacity",
+    },
+    {
+      value: "100%",
+      labelFr: "Engagement qualité",
+      labelEn: "Quality commitment",
+    },
   ],
 } as const;
 

@@ -5,6 +5,7 @@ import { ComingSoon } from "@/components/blocks/ComingSoon";
 import { CtaBanner } from "@/components/blocks/CtaBanner";
 import { PageHeader } from "@/components/blocks/PageHeader";
 import { Section } from "@/components/ui/Section";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -13,7 +14,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "documentation" });
-  return { title: t("title"), description: t("intro") };
+  return pageMetadata({
+    locale,
+    path: "/documentation",
+    title: t("title"),
+    description: t("intro"),
+  });
 }
 
 export default async function DocumentationPage({

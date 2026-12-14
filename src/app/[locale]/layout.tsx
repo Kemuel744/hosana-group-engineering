@@ -13,6 +13,7 @@ import { Header } from "@/components/layout/Header";
 import { TopBar } from "@/components/layout/TopBar";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { routing } from "@/i18n/routing";
+import { siteDescription } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 import "../globals.css";
@@ -41,7 +42,6 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "footer" });
 
   return {
     metadataBase: new URL(site.url),
@@ -49,22 +49,10 @@ export async function generateMetadata({
       default: `${site.name} — ${site.taglines[locale as "fr" | "en"] ?? site.taglines.fr}`,
       template: `%s · ${site.name}`,
     },
-    description:
-      locale === "en"
-        ? "HOSANA GROUP ENGINEERING — maritime, industrial and infrastructure engineering: dredging, underwater works, bathymetry, shipbuilding, port works, construction and industrial services in the Republic of Congo and Central Africa."
-        : "HOSANA GROUP ENGINEERING — ingénierie maritime, industrielle et infrastructurelle : dragage, travaux sous-marins, bathymétrie, construction navale, travaux portuaires, BTP et services industriels en République du Congo et en Afrique centrale.",
+    description: siteDescription(locale),
     applicationName: site.name,
-    alternates: {
-      canonical: "/",
-      languages: { fr: "/", en: "/en" },
-    },
-    openGraph: {
-      type: "website",
-      siteName: site.name,
-      locale: locale === "en" ? "en_US" : "fr_FR",
-      title: site.name,
-      description: t("tagline"),
-    },
+    // Pas d'`alternates` ni d'`openGraph` ici : ces valeurs seraient héritées
+    // par toutes les pages. Chaque page appelle `pageMetadata()` (src/lib/seo.ts).
     robots: { index: true, follow: true },
   };
 }

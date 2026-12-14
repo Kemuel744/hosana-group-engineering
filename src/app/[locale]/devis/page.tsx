@@ -7,6 +7,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { t as tr } from "@/content/types";
 import { atouts } from "@/content/valeurs";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -15,7 +16,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "quote" });
-  return { title: t("title"), description: t("intro") };
+  return pageMetadata({
+    locale,
+    path: "/devis",
+    title: t("title"),
+    description: t("intro"),
+  });
 }
 
 export default async function QuotePage({

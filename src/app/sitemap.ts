@@ -16,6 +16,9 @@ const staticPaths: Exclude<AppPathname, "/expertises/[slug]">[] = [
   "/actualites",
   "/contact",
   "/devis",
+  "/confidentialite",
+  "/mentions-legales",
+  "/plan-du-site",
 ];
 
 function abs(path: string) {
@@ -33,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const locale of routing.locales) {
       languages[locale] = abs(getPathname({ href, locale }));
     }
+    languages["x-default"] = languages[routing.defaultLocale];
     return {
       url: languages[routing.defaultLocale],
       changeFrequency: href === "/" ? "weekly" : "monthly",

@@ -53,7 +53,7 @@ export async function AboutPreview() {
         <Reveal delay={120} className="lg:col-span-4">
           <MediaSlot
             bare
-            src="/media/about-team.png"
+            src="/media/about-team.webp"
             alt={
               locale === "en"
                 ? "HOSANA Group Engineering technician on a port site"

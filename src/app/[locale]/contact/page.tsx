@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/blocks/PageHeader";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
+import { pageMetadata } from "@/lib/seo";
 import { site, whatsappLink } from "@/lib/site";
 
 export async function generateMetadata({
@@ -14,7 +15,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "contact" });
-  return { title: t("title"), description: t("intro") };
+  return pageMetadata({
+    locale,
+    path: "/contact",
+    title: t("title"),
+    description: t("intro"),
+  });
 }
 
 export default async function ContactPage({

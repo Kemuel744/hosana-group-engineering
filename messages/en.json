@@ -104,7 +104,7 @@
     "title": "Our projects",
     "eyebrow": "Concrete proof of capability",
     "intro": "Concrete projects that demonstrate our expertise. Case studies — context, assignment, works carried out, equipment deployed and results — will be published once content and image rights have been validated by the client.",
-    "empty": "Detailed project sheets coming soon."
+    "empty": "Case studies and client references will be published after validation. In the meantime, detailed references and resources can be presented on request."
   },
   "documentation": {
     "title": "Documentation",
@@ -127,6 +127,7 @@
     "email": "Email",
     "location": "Country / City",
     "message": "Your message",
+    "consent": "I agree that my information may be used to process my request, in accordance with the {privacyLink}privacy policy{/privacyLink}.",
     "send": "Send",
     "mapTitle": "Find us"
   },
@@ -157,7 +158,9 @@
     "legalTitle": "Legal notice",
     "privacyTitle": "Privacy policy",
     "sitemapTitle": "Site map",
-    "placeholder": "Content to be drafted with the client during the scoping phase (mandatory before go-live)."
+    "updated": "Last updated: {date}",
+    "draftNotice": "Working draft: items marked [TO BE COMPLETED] must be filled in and approved by the client before go-live.",
+    "questions": "For any question about this document, write to {email}."
   },
   "footer": {
     "tagline": "Engineering at the service of your ambitions.",

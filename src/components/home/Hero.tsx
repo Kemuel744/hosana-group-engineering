@@ -7,7 +7,7 @@ import { Icon } from "@/components/ui/Icon";
 import { MediaSlot } from "@/components/ui/MediaSlot";
 import { site } from "@/lib/site";
 
-const statIcons = ["BarChart3", "Clock", "ShieldCheck", "Award"];
+const statIcons = ["BarChart3", "Clock", "ShieldCheck"];
 
 export async function Hero() {
   const locale = await getLocale();
@@ -21,7 +21,7 @@ export async function Hero() {
       <MediaSlot
         bare
         priority
-        src="/media/hero-home.png"
+        src="/media/hero-home.webp"
         alt={
           locale === "en"
             ? "Suction dredger leaving port at sunrise"
@@ -58,7 +58,7 @@ export async function Hero() {
 
       {/* Bandeau de confiance */}
       <div className="border-t border-white/10 bg-navy-950/55 backdrop-blur-sm">
-        <Container className="grid grid-cols-2 gap-x-6 gap-y-6 py-6 lg:grid-cols-4">
+        <Container className="grid grid-cols-2 gap-x-6 gap-y-6 py-6 lg:grid-cols-3">
           {site.stats.map((s, i) => (
             <div key={s.value} className="flex items-center gap-3">
               <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-brand-300">

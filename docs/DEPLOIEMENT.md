@@ -12,43 +12,53 @@
 
 | Couche | Détail |
 | --- | --- |
-| Frontend + rendu | **Next.js 16.3.4** (App Router), React 19.2, TypeScript 5. Toutes les pages sont **pré-générées au build (SSG)**. |
+| Frontend + rendu | **Next.js 16.5.1** (App Router), React 19.2, TypeScript 5. Toutes les pages sont **pré-générées au build (SSG)**. |
 | Styles | Tailwind CSS v4 (`@tailwindcss/postcss`), tokens dans `src/app/globals.css`. |
 | i18n | **next-intl v4** — FR par défaut (sans préfixe), `/en/*`. La détection de langue et la réécriture d'URL sont faites par **`src/proxy.ts` (middleware)**, exécuté à chaque requête. |
 | Icônes | lucide-react. |
 | Polices | `next/font/google` (Inter, Poppins) — téléchargées **au build**, puis auto‑hébergées. **Aucune dépendance Google au runtime.** |
-| Contenu | Fichiers TypeScript typés `src/content/*.ts`. **Aucune base de données à ce stade.** |
+| Contenu | Fichiers TypeScript typés `src/content/*.ts`. Les demandes contact/devis sont, elles, persistées dans **Supabase (Postgres)**. |
 
-### 1.2 Backend / base de données / auth / stockage — **inexistants aujourd'hui**
+### 1.2 Base de données, auth et stockage
 
-- Pas de base de données, pas d'authentification, pas de Route Handlers (`app/**/route.ts`), pas d'API.
-- Formulaires `/contact` et `/devis` : **Server Actions** (`src/app/actions/forms.ts`) — validation Zod, honeypot, limite de débit en mémoire, Turnstile optionnel, e-mail via Resend (variables `RESEND_API_KEY`, `CONTACT_INBOX`, `MAIL_FROM`). Rien n'est stocké en base. **Sans clés Resend, l'envoi échoue en production** (par conception). Les Server Actions exigent un serveur Node : **incompatibles avec l'export statique** (scénario C1) ; `serverActions.bodySizeLimit` est réglé à 14 Mo pour les pièces jointes.
-- Décidé pour la suite : **Supabase** (Postgres + Auth + Storage + API) — service **externe**, hors serveur d'hébergement.
+- **Schéma** : `supabase/migrations/20260901000000_leads.sql` — tables `leads` (contact + devis), `lead_attachments`, `staff` (comptes admin), bucket privé `leads`, RLS activée. À appliquer avec `supabase db push` ou via le SQL Editor.
+- **Écriture** : `src/lib/db/leads.ts` (`saveLead`, `markLeadEmail`) via la clé **`service_role`** — jamais exposée au navigateur.
+- **Fonctionnement sans Supabase** : `NEXT_PUBLIC_SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` absentes → aucun stockage, les demandes passent uniquement par e-mail (comportement historique).
+- **Panache** : la base est écrite **avant** l'e-mail. Si Resend échoue mais que la demande est enregistrée, le visiteur voit un succès (la demande est conservée pour l'admin) et l'incident est journalisé (`email_sent = false`).
+- **Espace admin `/admin`** : non commencé ; les données et la RLS sont prêtes (rôles `admin`, `editor`, `viewer` dans `public.staff`).
+- **Formulaires** `/contact` et `/devis` : **Server Actions** (`src/app/actions/forms.ts`) — validation Zod, honeypot, limite de débit en mémoire, Turnstile optionnel, e-mail via Resend (variables `RESEND_API_KEY`, `CONTACT_INBOX`, `MAIL_FROM`). **Sans clés Resend, l'envoi échoue en production** (par conception). Les Server Actions exigent un serveur Node : **incompatibles avec l'export statique** (scénario C1) ; `serverActions.bodySizeLimit` est réglé à 14 Mo pour les pièces jointes.
+- Le reste du contenu (expertises, réalisations, équipements) reste en fichiers TS : il n'a pas vocation à être édité en ligne à ce stade.
 
 ### 1.3 API externes
 
 - **Runtime (navigateur)** : iframe OpenStreetMap sur `/contact` ; liens réseaux sociaux ; bouton `wa.me`.
+- **Runtime (serveur)** : **Supabase** (`*.supabase.co` — écriture des demandes + stockage des pièces jointes), e-mail transactionnel (Resend), anti-spam (Cloudflare Turnstile).
 - **Build** : Google Fonts (via `next/font`).
-- **À venir** : Supabase (`*.supabase.co`), e-mail transactionnel (Resend), anti-spam (Cloudflare Turnstile), YouTube (embeds vidéo).
+- **À venir** : YouTube (embeds vidéo).
 
 ### 1.4 Variables d'environnement
 
-- **Aucune n'est utilisée dans le code aujourd'hui** (`process.env` absent de `src/`).
-- `src/lib/site.ts` contient une URL **codée en dur** (`https://hosanagroupengineering.com`) → à passer en `NEXT_PUBLIC_SITE_URL`.
+- **`NEXT_PUBLIC_SITE_URL`** est lue par `src/lib/site.ts` (canonical, hreflang, sitemap, robots). Repli : `https://hosanagroupengineering.com`. Valeur inlinée au build → **rebuild** après modification.
+- **`NEXT_PUBLIC_SUPABASE_URL`** + **`SUPABASE_SERVICE_ROLE_KEY`** : persistance des demandes (`src/lib/db/`) et limite de débit partagée (`consume_rate_limit`). Sans elles, aucune écriture en base (e-mail seul) et repli du limiteur en mémoire. La clé `service_role` est **strictement serveur**.
+- **`TRUSTED_PROXY_HOPS`** : nombre de reverse proxies de confiance (défaut `1` pour un nginx unique ; `0` si le site est exposé directement). Détermine l'IP utilisée par le rate-limit et Turnstile.
+- Formulaires : `RESEND_API_KEY`, `CONTACT_INBOX`, `MAIL_FROM`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` (cf. `.env.example`).
 - Modèle : `.env.example` (présent). `.env*` est **ignoré par Git** — aucune clé secrète dans le dépôt.
 
 ### 1.5 Processus / cron
 
 - **Aucune tâche cron / arrière-plan** requise aujourd'hui ni prévue (Supabase gère les tâches planifiées côté base ; les e-mails partent à la demande).
-- Un seul processus long : le serveur Next.js (`next start`).
+- Un seul processus long : le serveur autonome (`.next/standalone/server.js`).
 
 ### 1.6 Build & déploiement actuels
 
 - Build : `npm ci && npm run build` (Next 16 → **Turbopack** par défaut). Sortie `.next/` (ignorée par Git).
-- Lancement : `npm run start` (= `next start`, port 3000).
+  Builder avec `NODE_ENV=production` : un `NODE_ENV=development` ambiant fait échouer le prérendu.
+- Lancement : `npm run build` puis `npm start` (= `node .next/standalone/server.js`, port 3000). Le script `postbuild` copie automatiquement `public/` et `.next/static/` dans `.next/standalone/`.
 - **Runtime requis : Node.js ≥ 20.9** (exigence Next 16).
-- Aucune option `output` configurée → sortie serveur standard (Node requis au runtime).
-- Poids sources + médias ≈ 54 Mo (dont vidéo `navire-deplace-1.mp4` 9 Mo — **sera remplacée par un embed YouTube**).
+- `output: "standalone"` est activé : `next start` n'est plus supporté (avertissement explicite). Utiliser `npm start` ou `node .next/standalone/server.js`.
+- En-têtes de sécurité émis par Next : CSP, HSTS (production uniquement), `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`.
+- Dépendances : `npm audit` = **0 vulnérabilité** (vérifié le 14/12/2026, Next 16.5.1 / sharp 0.35.6). Relancer `npm audit --omit=dev` avant chaque déploiement.
+- Médias : `public/media` ≈ **4,6 Mo** d'images (compressées le 14/12/2026, WebP/mozjpeg) + vidéo `navire-deplace-1.mp4` 9 Mo — **sera remplacée par un embed YouTube**. Les originaux sont dans `_sources/` (non versionné, non déployé).
 
 ---
 
@@ -56,7 +66,7 @@
 
 | Besoin | Fourni par | Sur le serveur d'hébergement ? |
 | --- | --- | --- |
-| Servir le site + l'admin `/admin` | Serveur **Node.js** exécutant `next start` (ou `output: standalone`) | **Oui** |
+| Servir le site + l'admin `/admin` | Serveur **Node.js** exécutant le build `output: standalone` | **Oui** |
 | Optimisation d'images `next/image` | Next.js runtime (`sharp`) | **Oui** (ou loader externe) |
 | Détection de langue / routing i18n | `src/proxy.ts` (middleware) — **nécessite Node** | **Oui** |
 | Traitement des formulaires (validation, e-mail, anti-spam, upload) | Route Handlers Next.js **ou** Edge Functions Supabase | Oui si Route Handlers |
@@ -82,7 +92,7 @@ Il n'a besoin **ni de PHP, ni de MySQL/PostgreSQL, ni de cron**.
 
 ### Scénario A — Hébergement d'application Node.js, VPS ou cloud
 **Compatible sans dégradation.** Cas idéal.
-- Déploiement : `next build` puis `next start` (ou build `output: standalone` + `node server.js`), sous PM2/systemd, derrière nginx (TLS Let's Encrypt).
+- Déploiement : `npm run build` puis `npm start` (serveur autonome), sous PM2/systemd, derrière nginx (TLS Let's Encrypt).
 - Toutes les fonctions marchent (i18n proxy, optimisation d'images, futurs Route Handlers).
 - **Aucune modification d'architecture.**
 
@@ -160,12 +170,12 @@ Chaîne cible : **Code → Build → Hébergement → Domaine .cg → DNS → SS
   ```
 
 **2) Build**
-- `npm ci` puis `npm run build`.
+- `npm ci` puis `npm run build` (le script `postbuild` prépare `.next/standalone`).
 - Le build a besoin d'un **accès Internet** (Google Fonts). Si le serveur est hors-ligne : builder sur une machine CI et transférer le résultat.
-- Recommandé : activer `output: 'standalone'` dans `next.config.ts` → `.next/standalone/server.js` autonome ; copier aussi `.next/static/` et `public/`.
+- `output: 'standalone'` est activé : `server.js` autonome ; `public/` et `.next/static/` sont copiés automatiquement par `postbuild`.
 
 **3) Hébergement (processus)**
-- Lancer : `node .next/standalone/server.js` (ou `npm run start`) sur un port local (ex. 3000), sous **PM2** (`pm2 start … --name hosana && pm2 save && pm2 startup`) ou **systemd** (`Restart=always`, `EnvironmentFile=/.env.production`).
+- Lancer : `npm start` (= `node .next/standalone/server.js`) sur un port local (ex. 3000, variable `PORT`), sous **PM2** (`pm2 start npm --name hosana -- start && pm2 save && pm2 startup`) ou **systemd** (`ExecStart=/usr/bin/node /srv/hosana/.next/standalone/server.js`, `Restart=always`, `EnvironmentFile=/.env.production`).
 - Vérifier la reprise automatique après reboot.
 
 **4) Domaine `.cg` + DNS**
@@ -191,15 +201,17 @@ server {
     proxy_pass http://127.0.0.1:3000;
     proxy_http_version 1.1;
     proxy_set_header Host $host;
-    proxy_set_header X-Forwarded-For  $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-For $remote_addr;   # écraser, ne pas compléter
+    proxy_set_header X-Real-IP $remote_addr;
     proxy_set_header X-Forwarded-Proto $scheme;
     proxy_buffering off;                 # streaming Next.js
   }
 }
 server { listen 80; server_name hosana.cg www.hosana.cg; return 301 https://hosana.cg$request_uri; }
 ```
-- SSL : Let's Encrypt (`certbot --nginx`) + renouvellement auto. Activer **HSTS** une fois le HTTPS stable.
-- **CSP** au niveau nginx (autoriser : `self`, `*.supabase.co`, `challenges.cloudflare.com`, `www.youtube-nocookie.com`, `*.tile.openstreetmap.org` / `www.openstreetmap.org`).
+- SSL : Let's Encrypt (`certbot --nginx`) + renouvellement auto. **HSTS** est émis par l'application en production (`max-age=31536000; includeSubDomains`) : ne l'activer au niveau nginx qu'en double sécurité.
+- **CSP** : émise par l'application (`next.config.ts`) — `self`, `challenges.cloudflare.com` (Turnstile), `www.openstreetmap.org` (carte). Si YouTube intégré ou CDN d'images ajouté, étendre `frame-src` / `img-src` en conséquence.
+- **IP réelle** : `TRUSTED_PROXY_HOPS=1` (défaut) correspond à un nginx unique qui écrase `X-Forwarded-For`. Ajouter Cloudflare → `TRUSTED_PROXY_HOPS=2`. Site exposé en direct → `0`.
 
 **6) Tests (préproduction — `staging.hosana.cg`)**
 - Toutes les routes FR + EN → 200 ; page 404 OK.
@@ -261,7 +273,7 @@ Aucun élément critique sur un compte **personnel** du développeur.
 
 ## 8. Checklist « production-ready »
 
-- [ ] `NEXT_PUBLIC_SITE_URL` en variable d'env (retirer l'URL codée en dur de `src/lib/site.ts`)
+- [ ] `NEXT_PUBLIC_SITE_URL` renseignée sur le serveur (repli intégré dans `src/lib/site.ts`)
 - [ ] `.env.production` sur le serveur, jamais dans Git (`.env*` déjà ignoré ✔)
 - [ ] Aucune clé secrète dans le code (✔ à ce jour)
 - [ ] `output: 'standalone'` (Node) ou `'export'` (statique) selon la réponse d'O'dellya
@@ -269,7 +281,7 @@ Aucun élément critique sur un compte **personnel** du développeur.
 - [ ] HTTPS (Let's Encrypt) + renouvellement auto + HSTS
 - [ ] En-têtes de sécurité + CSP
 - [ ] `robots.txt` / `sitemap.xml` / `manifest` avec la bonne URL
-- [ ] Favicon + métadonnées + image OpenGraph (OG à ajouter)
+- [ ] Favicon définitif ; métadonnées et image OpenGraph en place (`public/brand/og-image.png`)
 - [ ] Vidéo → embed YouTube (retirer le `.mp4` de `public/`)
 - [ ] Optimisation images vérifiée (AVIF/WebP)
 - [ ] Sauvegarde Supabase + restauration testée

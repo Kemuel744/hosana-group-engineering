@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { LegalArticle } from "@/components/blocks/LegalArticle";
 import { PageHeader } from "@/components/blocks/PageHeader";
-import { Section } from "@/components/ui/Section";
+import { privacyPolicy } from "@/content/legal";
+import { pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -11,7 +14,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "legal" });
-  return { title: t("privacyTitle") };
+  return pageMetadata({
+    locale,
+    path: "/confidentialite",
+    title: t("privacyTitle"),
+    description:
+      locale === "en"
+        ? "How HOSANA GROUP ENGINEERING collects, uses, stores and protects personal data submitted through the website."
+        : "Comment HOSANA GROUP ENGINEERING collecte, utilise, conserve et protège les données personnelles transmises via le site.",
+  });
 }
 
 export default async function PrivacyPage({
@@ -22,15 +33,17 @@ export default async function PrivacyPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("legal");
+  const doc = privacyPolicy(locale === "en" ? "en" : "fr");
 
   return (
     <>
       <PageHeader title={t("privacyTitle")} />
-      <Section>
-        <p className="max-w-2xl border-l-2 border-brand-500 pl-4 text-ink-500">
-          {t("placeholder")}
-        </p>
-      </Section>
+      <LegalArticle
+        doc={doc}
+        draftNotice={t("draftNotice")}
+        updated={t("updated", { date: doc.updated })}
+        questions={t("questions", { email: site.contact.email })}
+      />
     </>
   );
 }
